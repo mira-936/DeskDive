@@ -1,0 +1,52 @@
+{
+  "name": "DeskDive",
+  "selected": true,
+  "replaces": "Opendive",
+  "fork": "https://github.com/mira-936/DeskDive",
+  "upstream": "https://github.com/lymvista/DeskDive",
+  "version": "0.4.1",
+  "license": "MIT OR Apache-2.0",
+  "binary": "ARTIFEX-managed release binary; host-specific path omitted",
+  "archive_sha256": "e4ee68918f1ed86cec87a62f3a5f2a192a8b5a0521c01ecdfff219a7a7921633",
+  "local_source_checkout": false,
+  "mcp": {
+    "transport": "stdio",
+    "args": [
+      "mcp",
+      "--session",
+      "x11"
+    ],
+    "gateway": "existing ARTIFEX unified capability gateway",
+    "tools": [
+      "deskdive_desktop_observe",
+      "deskdive_desktop_act",
+      "deskdive_overlay_annotate",
+      "deskdive_session_status",
+      "deskdive_session_resume",
+      "deskdive_session_stop"
+    ],
+    "qualified": [
+      "initialize",
+      "tools/list",
+      "session_status"
+    ],
+    "autonomous_model_configured": false
+  },
+  "desktop_control_qualified": false,
+  "blockers": [
+    "Current GNOME Wayland session returns a blank XWayland desktop. Full-screen screenshot-to-action operation is not qualified.",
+    "Upstream native Wayland mode is capture-only and requires an owner-approved portal session; stock GNOME lacks the visible HUD protocol required for full control. Use a supported Xorg session for the tested X11 control path."
+  ],
+  "safety": {
+    "local_confirmation_preserved": true,
+    "emergency_stop_preserved": true,
+    "root_service_installed": false,
+    "model_credentials_modified": false
+  },
+  "prior_candidate": {
+    "repository": "https://github.com/mira-936/opendive",
+    "active": false,
+    "uninstalled": true,
+    "source_fork_preserved": true
+  }
+}
